@@ -6,11 +6,11 @@
     <meta name="description" content="Friends of Woodstock PTA — content manager" />
     <meta name="robots" content="noindex" />
     <title>PTA admin</title>
-    <link rel="stylesheet" href="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.css" />
   </head>
   <body>
-    <!-- Script must be at the END of body: Decap's init() runs synchronously
-         on load and mounts into document.body (bootstrap.js getRoot()). -->
-    <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+    <!-- Sveltia CMS (Decap's successor): one script, styles bundled in, auto-mounts
+         to document.body. Pinned version; Dependabot PRs in worker/ keep the
+         backend current — bump this tag to match. -->
+    <script src="https://unpkg.com/@sveltia/cms@5.6.8/dist/sveltia-cms.js"></script>
   </body>
 </html>

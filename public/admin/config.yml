@@ -1,17 +1,16 @@
-# Decap CMS — events only, for now.
-# Editors log in with GitHub (backend: github) and commit straight to this repo;
-# the GitHub Action then builds and deploys. No server-side code involved.
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# Sveltia CMS — events only, for now.
+# Backend: GitHub, authenticated by Sveltia CMS Additions — a Cloudflare Worker
+# in worker/ that replaces Netlify Identity. Editors sign in with email/password
+# (no GitHub account needed); the Worker commits to this repo on their behalf,
+# and the GitHub Action then builds and deploys.
 
 backend:
-  name: git-gateway
+  name: github
   repo: claidler/woodstock-pta
   branch: main
-  # git-gateway auth + commits go through Netlify's hosted gateway, but the
-  # admin is served from Cloudflare. The identity widget assumes same-origin
-  # endpoints, so point them at the Netlify site; functions/_middleware.js
-  # proxies /.netlify/* here so the widget works on this domain too.
-  identity_url: https://friendsofwoodstockceprimary.netlify.app/.netlify/identity
-  gateway_url: https://friendsofwoodstockceprimary.netlify.app/.netlify/git
+  auth_type: additions
+  base_url: https://woodstock-pta-cms.cjjlaidler.workers.dev
 
 site_url: https://friendsofwoodstockceprimary.org
 locale: en
