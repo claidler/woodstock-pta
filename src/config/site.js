@@ -46,53 +46,6 @@ export const committee = [
   { name: "Pip Dalton", role: "Staff Representative", photo: "/committee/pip-dalton.svg" },
 ];
 
-export const upcomingEvents = [];
-
-// Planned: auto-archive once an event's date has passed — keep a machine-readable
-// `date` field on each event, then derive past/upcoming from today's date.
-export const pastEvents = [
-  {
-    id: "winter-wonderland-disco",
-    dateEnd: "2026-11-12",
-    title: "Winter Wonderland Disco",
-    date: "Wednesday 11 & Thursday 12 November 2026",
-    time: "",
-    location: "School hall",
-    image: "/events/winter-wonderland-disco.jpeg",
-    price: "Tickets £3.50 per child",
-    description:
-      "Time to kick off the festive season! Two evenings of festive fun, music and dancing at our Winter Wonderland school discos. Full event details and FAQs are on Eventbrite.",
-    sessions: [
-      {
-        day: "Wednesday 11 November",
-        slots: [
-          {
-            group: "Years 3–6",
-            time: "6:30–7:30pm",
-            note: "Drop-off disco, no parent chaperone required",
-          },
-        ],
-      },
-      {
-        day: "Thursday 12 November",
-        slots: [
-          {
-            group: "Nursery & Reception",
-            time: "5:30–6:15pm",
-            note: "Parent chaperone required (max one parent per child)",
-          },
-          {
-            group: "Years 1–2",
-            time: "6:30–7:15pm",
-            note: "Parent chaperone required (max one parent per child)",
-          },
-        ],
-      },
-    ],
-    ticketUrl:
-      "https://www.eventbrite.com/e/woodstock-winter-wonderland-tickets-2004255672670",
-    ticketLabel: "Book tickets on Eventbrite",
-  },
-];
+// Events moved to content/events/*.json — see src/config/events.js and /admin (Decap CMS).
 
 

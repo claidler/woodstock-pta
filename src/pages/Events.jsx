@@ -1,5 +1,5 @@
 import EventCard from "../components/EventCard.jsx";
-import { upcomingEvents, pastEvents } from "../config/site.js";
+import { upcomingEvents, pastEvents } from "../config/events.js";
 
 export default function Events() {
   return (

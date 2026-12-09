@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import EventCard from "../components/EventCard.jsx";
 import Logo from "../components/Logo.jsx";
-import { site, intro, getInvolved, upcomingEvents } from "../config/site.js";
+import { site, intro, getInvolved } from "../config/site.js";
+import { upcomingEvents } from "../config/events.js";
 
 export default function Home() {
   const nextEvent = upcomingEvents[0];

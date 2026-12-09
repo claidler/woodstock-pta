@@ -1,0 +1,65 @@
+# Decap CMS — events only, for now.
+# Editors log in with GitHub (backend: github) and commit straight to this repo;
+# the GitHub Action then builds and deploys. No server-side code involved.
+
+backend:
+  name: github
+  repo: claidler/woodstock-pta
+  branch: main
+
+site_url: https://pta.claidler.uk
+locale: en
+
+# Event images uploaded through the admin UI land here (served at /events/...)
+media_folder: "public/events"
+public_folder: "/events"
+
+collections:
+  - name: "events"
+    label: "Events"
+    folder: "content/events"
+    create: true
+    slug: "{{slug}}"
+    extension: "json"
+    format: "json"
+    summary: "{{title}} ({{startDate}})"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - label: "Start date"
+        name: "startDate"
+        widget: "string"
+        hint: "YYYY-MM-DD — the first day of the event (used to sort upcoming vs past)"
+        pattern:
+          - "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          - "Use YYYY-MM-DD, e.g. 2027-06-05"
+      - label: "Date (as shown on the site)"
+        name: "date"
+        widget: "string"
+        required: false
+        hint: "Leave blank to auto-format from the start date. For multi-day events write the full text, e.g. \"Wed 11 & Thu 12 June 2026\""
+      - label: "End date"
+        name: "dateEnd"
+        widget: "string"
+        required: false
+        hint: "YYYY-MM-DD — multi-day events only"
+      - { label: "Time", name: "time", widget: "string", required: false, hint: "e.g. 6:30–7:30pm" }
+      - { label: "Location", name: "location", widget: "string", required: false }
+      - { label: "Price", name: "price", widget: "string", required: false, hint: "e.g. £3.50 per child" }
+      - { label: "Description", name: "description", widget: "text" }
+      - label: "Sessions"
+        name: "sessions"
+        required: false
+        widget: list
+        hint: "Optional — for events with different year groups at different times"
+        fields:
+          - { label: "Day", name: "day", widget: "string" }
+          - label: "Slots"
+            name: "slots"
+            widget: list
+            fields:
+              - { label: "Group", name: "group", widget: "string", hint: "e.g. Years 3–6" }
+              - { label: "Time", name: "time", widget: "string" }
+              - { label: "Note", name: "note", widget: "string", required: false }
+      - { label: "Ticket URL", name: "ticketUrl", widget: "string", required: false }
+      - { label: "Ticket button text", name: "ticketLabel", widget: "string", required: false, default: "Book tickets" }
+      - { label: "Image", name: "image", widget: "image", required: false, hint: "Uploads go to public/events/" }

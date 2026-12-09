@@ -85,9 +85,39 @@ All tokens are CSS variables at the top of `src/styles.css`.
 
 ## Editing content
 
-Everything lives in **`src/config/site.js`**: committee members, events
-(including the ticket link per event), contact email.
-Edit that one file and rebuild — no other code changes needed.
+**Committee / contact info:** still in **`src/config/site.js`** — edit that
+file and rebuild.
+
+**Events: mini-CMS.** Events live as JSON files in **`content/events/`**
+(one file per event), edited through a free open-source
+[Decap CMS](https://decapcms.org) admin at
+**<https://pta.claidler.uk/admin/>** — no server-side code; the admin
+commits straight to this repo and the usual GitHub Action deploys it.
+
+- **Add an event:** log in at `/admin/` → *Events* → *New Event* → fill the
+  form → *Publish*. The commit triggers the normal build/deploy (live in
+  about a minute).
+- **Past vs upcoming** is derived automatically from each event's
+  machine-readable `startDate` (`YYYY-MM-DD`) — no more hand-kept arrays.
+- **Images** can be uploaded from the admin form; they're committed to
+  `public/events/` and referenced as `/events/…`.
+- **Extending later:** another collection (news, gallery, …) is just
+  another block in `public/admin/config.yml`.
+
+### One-time setup per editor (GitHub auth)
+
+The `github` backend authenticates via free [Netlify Identity](https://www.netlify.com/products/identity/):
+
+1. Create a Netlify account and add any (blank) site — it's only there to
+   host Identity. Then **Identity → Enable Identity**.
+2. In the Identity settings, enable the **GitHub** provider; Netlify shows
+   the callback URL to register.
+3. On GitHub: **Settings → Developer settings → OAuth Apps → New OAuth App**,
+   using that callback URL; paste the client ID/secret into Netlify.
+4. Invite the editor as a **collaborator** on this repo (the GitHub backend
+   needs push access): GitHub → repo → Settings → Collaborators.
+
+They can then log in at `/admin/` with their GitHub account.
 
 ### Committee photos
 
