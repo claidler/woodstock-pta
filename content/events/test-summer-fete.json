@@ -1,0 +1,9 @@
+{
+  "title": "Summer Fete (TEST)",
+  "startDate": "2027-06-05",
+  "time": "10am–4pm",
+  "location": "School field",
+  "price": "Free entry",
+  "description": "Temporary test entry to check how a new event looks on the site — will be deleted straight after.",
+  "image": "/events/test-placeholder.jpg"
+}
