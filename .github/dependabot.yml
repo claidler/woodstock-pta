@@ -1,0 +1,11 @@
+# Proposes new releases of the Sveltia CMS Additions worker deps as pull requests.
+# Merging a PR that touches worker/** redeploys the worker via deploy-worker.yml.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /worker
+    schedule:
+      interval: weekly
+    allow:
+      - dependency-name: '@sveltia/cms-additions'
+      - dependency-name: wrangler
