@@ -7,7 +7,7 @@ backend:
   repo: claidler/woodstock-pta
   branch: main
 
-site_url: https://pta.claidler.uk
+site_url: https://friendsofwoodstockceprimary.org
 locale: en
 
 # Event images uploaded through the admin UI land here (served at /events/...)

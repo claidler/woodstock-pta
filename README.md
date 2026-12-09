@@ -33,7 +33,7 @@ npm run build   # output in dist/
 
 ## Deploy (free, on Cloudflare)
 
-**Live deployment:** <https://pta.claidler.uk> (alias
+**Live deployment:** <https://friendsofwoodstockceprimary.org> (alias
 <https://woodstock-pta.pages.dev>) — Cloudflare Pages project
 `woodstock-pta`, production branch `main`.
 
@@ -91,7 +91,7 @@ file and rebuild.
 **Events: mini-CMS.** Events live as JSON files in **`content/events/`**
 (one file per event), edited through a free open-source
 [Decap CMS](https://decapcms.org) admin at
-**<https://pta.claidler.uk/admin/>** — no server-side code; the admin
+**<https://friendsofwoodstockceprimary.org/admin/>** — no server-side code; the admin
 commits straight to this repo and the usual GitHub Action deploys it.
 
 - **Add an event:** log in at `/admin/` → *Events* → *New Event* → fill the
