@@ -111,8 +111,10 @@ The `git-gateway` backend authenticates via free
 in with **email**, not GitHub:
 
 1. Netlify → your site → **Identity → Enable Identity** (once, not per editor).
-2. Netlify → Identity → **Git Gateway → Connect to GitGateway** (one click;
-   grants the gateway bot commit access to the repo).
+2. Netlify → Identity → **Services** tab → **Git Gateway → Enable Git
+   Gateway** (it is NOT under Registration; beta, all plans). If prompted,
+   generate the GitHub access token via the link provided (or a PAT with
+   `repo` scope); the gateway bot then gets commit access to this repo.
 3. Per editor: Netlify → Identity → **Users → Invite user** → they get an
    email, set a password, then log in at `/admin/` with it. (Self-signup
    works too — registration is on.)
