@@ -6,6 +6,10 @@ backend:
   name: github
   repo: claidler/woodstock-pta
   branch: main
+  # The admin is served from Cloudflare, not Netlify, so Decap's login
+  # popup can't infer which Netlify site to authenticate against from
+  # the page hostname. Point it at the Netlify site that hosts Identity:
+  site_domain: friendsofwoodstockceprimary.netlify.app
 
 site_url: https://friendsofwoodstockceprimary.org
 locale: en
