@@ -3,13 +3,15 @@
 # the GitHub Action then builds and deploys. No server-side code involved.
 
 backend:
-  name: github
+  name: git-gateway
   repo: claidler/woodstock-pta
   branch: main
-  # The admin is served from Cloudflare, not Netlify, so Decap's login
-  # popup can't infer which Netlify site to authenticate against from
-  # the page hostname. Point it at the Netlify site that hosts Identity:
-  site_domain: friendsofwoodstockceprimary.netlify.app
+  # git-gateway auth + commits go through Netlify's hosted gateway, but the
+  # admin is served from Cloudflare. The identity widget assumes same-origin
+  # endpoints, so point them at the Netlify site; functions/_middleware.js
+  # proxies /.netlify/* here so the widget works on this domain too.
+  identity_url: https://friendsofwoodstockceprimary.netlify.app/.netlify/identity
+  gateway_url: https://friendsofwoodstockceprimary.netlify.app/.netlify/git
 
 site_url: https://friendsofwoodstockceprimary.org
 locale: en

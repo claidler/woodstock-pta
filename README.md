@@ -104,20 +104,25 @@ commits straight to this repo and the usual GitHub Action deploys it.
 - **Extending later:** another collection (news, gallery, …) is just
   another block in `public/admin/config.yml`.
 
-### One-time setup per editor (GitHub auth)
+### One-time setup per editor (email auth — no GitHub needed)
 
-The `github` backend authenticates via free [Netlify Identity](https://www.netlify.com/products/identity/):
+The `git-gateway` backend authenticates via free
+[Netlify Identity](https://www.netlify.com/products/identity/) — members log
+in with **email**, not GitHub:
 
-1. Create a Netlify account and add any (blank) site — it's only there to
-   host Identity. Then **Identity → Enable Identity**.
-2. In the Identity settings, enable the **GitHub** provider; Netlify shows
-   the callback URL to register.
-3. On GitHub: **Settings → Developer settings → OAuth Apps → New OAuth App**,
-   using that callback URL; paste the client ID/secret into Netlify.
-4. Invite the editor as a **collaborator** on this repo (the GitHub backend
-   needs push access): GitHub → repo → Settings → Collaborators.
+1. Netlify → your site → **Identity → Enable Identity** (once, not per editor).
+2. Netlify → Identity → **Git Gateway → Connect to GitGateway** (one click;
+   grants the gateway bot commit access to the repo).
+3. Per editor: Netlify → Identity → **Users → Invite user** → they get an
+   email, set a password, then log in at `/admin/` with it. (Self-signup
+   works too — registration is on.)
 
-They can then log in at `/admin/` with their GitHub account.
+No GitHub account, no repo collaborator invite, no OAuth app. Commits land
+as the gateway bot; the site still deploys via the same GitHub Action.
+
+The admin is served from Cloudflare but Identity/gateway live on Netlify, so
+`functions/_middleware.js` proxies `/.netlify/*` (identity, git, large-media)
+to the Netlify origin — that's why `/admin/` works on this domain at all.
 
 ### Committee photos
 
